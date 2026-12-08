@@ -110,26 +110,28 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
 
 /* ===== Phiếu (đúng theo mẫu Word – A5 ngang) ===== */
 .ticket{width:210mm;height:148mm;position:relative;font-family:"Times New Roman",Times,serif;color:#000;overflow:hidden;page-break-inside:avoid;break-inside:avoid}
-.ticket .frame{position:absolute;inset:7mm 8mm 7mm 8mm;border:1px solid #000;padding:3.5mm 7mm 3mm}
+.ticket .frame{position:absolute;inset:5.5mm 8mm 5.5mm 8mm;border:1px solid #000;padding:3.5mm 7mm 2.5mm;display:flex;flex-direction:column}
 .t-head{display:flex;justify-content:space-between;font-size:9pt;line-height:1.25}
 .t-head .l{font-weight:bold}
 .t-head .l .store{font-weight:normal}
 .t-head .l .store b{font-weight:bold}
 .t-head .r{font-weight:bold;text-align:right;margin-left:auto}
-.t-nation{text-align:center;font-size:9pt;line-height:1.3;margin-top:4mm}
+.t-nation{text-align:center;font-size:9pt;line-height:1.3;margin-top:2.5mm}
 .t-nation b{display:block}
-.t-title{text-align:center;margin-top:3.5mm;line-height:1.18}
+.t-title{text-align:center;margin-top:2.5mm;line-height:1.15}
 .t-title .big{font-size:22pt;font-weight:bold}
 .t-title .sub{font-size:13pt;font-weight:bold}
 .t-title .slogan{font-size:12pt;font-weight:bold}
 .t-so{text-align:right;font-size:12pt;margin-top:1mm}
 .t-so .k{color:#e00000;font-weight:bold}
 .t-so .v{font-weight:bold;display:inline-block;min-width:24mm;text-align:center;border-bottom:1px dotted #000}
-.t-fields{font-size:12pt;line-height:1.55;margin-top:.5mm}
+.t-fields{font-size:12pt;line-height:1.45;margin-top:0}
 .t-f{display:flex;align-items:baseline;white-space:nowrap}
 .t-f .lb{flex:none}
 .t-f .val{flex:1;border-bottom:1px dotted #000;padding-left:2mm;font-weight:bold;overflow:hidden;text-overflow:ellipsis;min-height:1.2em;line-height:1.25}
-.t-sign{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:12pt;line-height:1.3;margin-top:1.5mm}
+.t-sign{flex:1;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:12pt;line-height:1.25;margin-top:1.5mm}
+.t-sign .col{display:flex;flex-direction:column}
+.t-sign .signer{margin-top:auto;font-weight:bold;min-height:1.25em}
 .t-sign i{font-style:normal}
 
 /* ===== Print ===== */
@@ -204,6 +206,10 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
         <input type="text" id="inNgay" value="…….., ngày …. tháng ….. năm 2026" placeholder="VD: Cẩm Thạch, ngày 15 tháng 12 năm 2026">
         <label class="f">Ngày ký – UBND (bên phải)</label>
         <input type="text" id="inNgay2" value="…….., ngày …. tháng ….. năm 2026" placeholder="VD: Cẩm Thạch, ngày 15 tháng 12 năm 2026">
+        <label class="f">Người ký – Cửa hàng (bên trái)</label>
+        <input type="text" id="inKy1" value="" placeholder="VD: Nguyễn Văn A">
+        <label class="f">Người ký – UBND (bên phải)</label>
+        <input type="text" id="inKy2" value="" placeholder="VD: Nguyễn Đình Hùng">
         <label class="chk"><input type="checkbox" id="addXa"> Ghép “Xã / Phường” vào sau địa chỉ (Thôn …, Xã …)</label>
         <details>
           <summary>Định dạng số phiếu</summary>
@@ -416,8 +422,8 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
         f('Xã / Phường:', d.xa) + f('Hộ Gia Đình :', d.ho) + f('Địa chỉ hộ gia đình :', d.diachi) +
         f('Họ tên người nhận:', d.ten) + f('Số CCCD:', d.cccd) + f('Địa điểm nhận:', d.diadiem) + f('Thời gian nhận:', d.thoigian) +
       '</div>' +
-      '<div class="t-sign"><div>' + esc($('#inNgay').value) + '<br>Xác nhận của cửa hàng Điện Máy Xanh<br><i>(Ký tên, đóng dấu)</i></div>' +
-      '<div>' + esc($('#inNgay2').value) + '<br>Xác nhận của UBND Xã / Phường<br><i>(Ký tên, đóng dấu)</i></div></div>' +
+      '<div class="t-sign"><div class="col">' + esc($('#inNgay').value) + '<br>Xác nhận của cửa hàng Điện Máy Xanh<br><i>(Ký tên, đóng dấu)</i><div class="signer">' + esc($('#inKy1').value) + '</div></div>' +
+      '<div class="col">' + esc($('#inNgay2').value) + '<br>Xác nhận của UBND Xã / Phường<br><i>(Ký tên, đóng dấu)</i><div class="signer">' + esc($('#inKy2').value) + '</div></div></div>' +
     '</div></div>';
   }
 
@@ -519,13 +525,13 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
   }
   function refresh(){ applyFilter(); updateCounts(); renderTable(); renderPreview(); }
 
-  ['#inXa','#inDiaDiem','#inThoiGian','#inStore','#inUbnd','#inTinh','#inNgay','#inNgay2','#inPrefix'].forEach(s => $(s).addEventListener('input', () => { renderPreview(); if (s === '#inPrefix') renderTable(); saveSettings(); }));
+  ['#inXa','#inDiaDiem','#inThoiGian','#inStore','#inUbnd','#inTinh','#inNgay','#inNgay2','#inKy1','#inKy2','#inPrefix'].forEach(s => $(s).addEventListener('input', () => { renderPreview(); if (s === '#inPrefix') renderTable(); saveSettings(); }));
   ['#inPad','#addXa'].forEach(s => $(s).addEventListener('change', () => { refresh(); saveSettings(); }));
   $$('input[name=layout]').forEach(r => r.addEventListener('change', saveSettings));
 
   // ===== Lưu cài đặt nhập tay (trình duyệt) =====
   const KEY = 'phieuNhanGao.settings';
-  const SET_IDS = ['inXa','inDiaDiem','inThoiGian','inStore','inUbnd','inTinh','inNgay','inNgay2','inPrefix','inPad'];
+  const SET_IDS = ['inXa','inDiaDiem','inThoiGian','inStore','inUbnd','inTinh','inNgay','inNgay2','inKy1','inKy2','inPrefix','inPad'];
   function saveSettings(){
     try{
       const o = {}; SET_IDS.forEach(id => o[id] = document.getElementById(id).value);
