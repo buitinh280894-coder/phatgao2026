@@ -129,10 +129,10 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
 .t-f{display:flex;align-items:baseline;white-space:nowrap}
 .t-f .lb{flex:none}
 .t-f .val{flex:1;border-bottom:1px dotted #000;padding-left:2mm;font-weight:bold;overflow:hidden;text-overflow:ellipsis;min-height:1.2em;line-height:1.25}
-.t-sign{flex:1;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:12pt;line-height:1.25;margin-top:1.5mm}
+.t-sign{flex:1;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:10pt;line-height:1.25;margin-top:1.5mm}
 .t-sign .col{display:flex;flex-direction:column}
-.t-sign .signer{margin-top:auto;font-weight:bold;min-height:1.25em}
-.t-sign i{font-style:normal}
+.t-sign .signer{margin-top:auto;font-weight:bold;min-height:1.25em;font-size:12pt}
+.t-sign i{font-style:italic}
 
 /* ===== Print ===== */
 #printArea{display:none}
@@ -423,7 +423,7 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
         f('Họ tên người nhận:', d.ten) + f('Số CCCD:', d.cccd) + f('Địa điểm nhận:', d.diadiem) + f('Thời gian nhận:', d.thoigian) +
       '</div>' +
       '<div class="t-sign"><div class="col">' + esc($('#inNgay').value) + '<br>Xác nhận của cửa hàng Điện Máy Xanh<br><i>(Ký tên, đóng dấu)</i><div class="signer">' + esc($('#inKy1').value) + '</div></div>' +
-      '<div class="col">' + esc($('#inNgay2').value) + '<br>Xác nhận của UBND Xã / Phường<br><i>(Ký tên, đóng dấu)</i><div class="signer">' + esc($('#inKy2').value) + '</div></div></div>' +
+      '<div class="col">' + esc($('#inNgay2').value) + '<br>Xác nhận của ' + esc($('#inUbnd').value) + '<br><i>(Ký tên, đóng dấu)</i><div class="signer">' + esc($('#inKy2').value) + '</div></div></div>' +
     '</div></div>';
   }
 
